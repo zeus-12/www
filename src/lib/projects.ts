@@ -48,6 +48,18 @@ export interface Project {
 }
 export const PROJECTS_DATA: Project[] = [
   {
+    title: "Ral",
+    shortDescription:
+      "Free, open-source Raycast-style launcher for macOS, with on-device dictation, meeting transcription and autocomplete.",
+    description:
+      "A macOS launcher in the spirit of Raycast: apps, files, calculator, clipboard history, snippets, window management and a window switcher, plus Raycast Store extensions installed unmodified. Hold a shortcut to dictate into any app: Parakeet transcribes on the Neural Engine, a local model cleans up the text, and it types in under a second (measured on my MacBook in Low Power Mode). Also records meetings with speaker labels and does ghost-text autocomplete in other apps, all on device. AI chat and Ask AI run on any OpenAI-compatible endpoint you point it at. MIT licensed, installs with Homebrew.",
+    techStack: [TECH_STACK.ELECTRON, TECH_STACK.TYPESCRIPT, TECH_STACK.SWIFT],
+    githubLink: "https://github.com/zeus-12/ral",
+    isFeatured: false,
+    imageSrc:
+      "https://3t8svmawgx.ufs.sh/f/l1Rzm4sjmoAfHic4xrhBgktWeJpLXEnqU2dhcOP73fi1Cov6",
+  },
+  {
     title: "Plan",
     shortDescription:
       "Desktop cockpit for driving coding agents. Comment on any chat, diff or file and send it straight to the live session.",
@@ -135,15 +147,6 @@ export const PROJECTS_DATA: Project[] = [
     description:
       "A Dynamic-Island-style panel pinned to the MacBook notch, floating over full-screen apps on every Space. Ships a local socket API so any app can post notifications and live activities to it, instead of every app building its own notch layer. Callers are identified by code signature, with a per-app allowlist and rate limiting.",
     techStack: [TECH_STACK.SWIFT, TECH_STACK.SWIFTUI],
-    isFeatured: false,
-  },
-  {
-    title: "Ral (WIP)",
-    shortDescription:
-      "Local-first macOS voice assistant that sees your screen, talks back, and acts on your machine.",
-    description:
-      "A fully on-device macOS assistant. Hold a hotkey to talk: transcription runs on the Apple Neural Engine, a local vision model reads the screen, and speech synthesis replies. It can OCR or actually see the screen, read and replace your current selection, type into fields, and run shell actions. Nothing leaves the machine.",
-    techStack: [TECH_STACK.ELECTRON, TECH_STACK.TYPESCRIPT, TECH_STACK.SWIFT],
     isFeatured: false,
   },
   {
