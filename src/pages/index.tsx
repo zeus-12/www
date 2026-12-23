@@ -17,8 +17,16 @@ const CURRENT_SECTION = [
   </>,
   <>
     building 🔨{" "}
+    <Link underline href="https://github.com/zeus-12/ral">
+      ral
+    </Link>
+    ,{" "}
     <Link underline href="https://github.com/zeus-12/plan">
       plan
+    </Link>
+    ,{" "}
+    <Link underline href="https://github.com/zeus-12/uxie">
+      uxie
     </Link>
   </>,
   <>
