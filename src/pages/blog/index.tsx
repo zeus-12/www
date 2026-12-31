@@ -21,7 +21,8 @@ const Posts = () => {
           </p>
           <div className="flex flex-col gap-3 w-full mt-8">
             {allContents
-              ?.sort(
+              ?.filter((post) => !post.draft)
+              .sort(
                 (a, b) =>
                   new Date(b.date).getTime() - new Date(a.date).getTime(),
               )

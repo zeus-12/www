@@ -15,7 +15,12 @@ const Post: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({
 }) => {
   return (
     <>
-      <NextSeo title={snippet?.title} description={snippet?.description} />
+      <NextSeo
+        title={snippet?.title}
+        description={snippet?.description}
+        noindex={snippet?.draft}
+        nofollow={snippet?.draft}
+      />
       <div className="mx-auto mb-24 max-w-2xl px-4 sm:px-8">
         <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold mt-12 md:mt-20">
           {snippet?.title}

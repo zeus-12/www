@@ -28,6 +28,12 @@ export const Content = defineDocumentType(() => ({
       description: "Date of the snippet",
       required: true,
     },
+    draft: {
+      type: "boolean",
+      description: "Hide post from the blog listing while keeping its direct URL accessible",
+      required: false,
+      default: false,
+    },
   },
   computedFields,
 }));

@@ -72,9 +72,9 @@ so i just minimize whatever i don't want around at the moment, and switching sta
 
 ### LLM Proxy
 
-This one started as a rant. i hate long subscriptions w all these ai apps, paying $10+ per app makes no sense when i'm barely using that much. pricing should be based on how much inference you actually use, not some flat number the dev picks. the claude/codex subscription is also just way more cost-effective than paying for api keys everywhere, and since i'm paying for it anyway, it makes sense to use it to run the other apps i use too (obv as long as i stay within my rate limits) win-win for all.
+This one started as a rant. i hate long subscriptions w all these ai apps, paying $10+ per app makes no sense when i'm barely using that much. pricing should be based on how much inference you use. the claude/codex subscription is also way more cost-effective than paying for api keys, & since i'm paying for it anyway, it makes sense to use it to run other apps i use (obv as long as i stay within my rate limits) - win-win for all.
 
-So _LLM Proxy_ exposes a local endpoint that lets me use inference from my claude code subscription on other apps (also supports streaming), but its pretty slow (really wish claude/codex exposes a decent fast model just for this). i also reverse-engineered claude's speech-to-text and exposed it over websocket, and wrote a [typewhisper plugin](https://github.com/zeus-12/claude-subscription-typewhisper-plugin) that uses that endpoint (tho i actually prefer groq's speech-to-text for quality and speed).
+So _LLM Proxy_ exposes a local endpoint that lets me use inference from my claude code or codex subscription on other apps (also supports streaming), but its pretty slow (really wish claude/codex exposes a decent fast model just for this). i also reverse-engineered claude's speech-to-text and exposed it over websocket, and wrote a [typewhisper plugin](https://github.com/zeus-12/claude-subscription-typewhisper-plugin) that uses that endpoint (tho i actually prefer parakeet models / groq's speech-to-text for quality and speed).
 
 For long meetings tho, it's still llm proxy. it powers [Anarlog](https://github.com/fastrepl/anarlog) (the granola alternative i use) for both speech-to-text and summarisation, and it works really well.
 
@@ -91,11 +91,14 @@ For long meetings tho, it's still llm proxy. it powers [Anarlog](https://github.
 
 Apple put the notch on the iPhone and built that whole dynamic island experience around it. then they brought the notch to macbooks and did nothing w it. a bunch of apps jumped in to fill the gap, some of the animations were really nice ([alcove](https://tryalcove.com/) being my personal fav), but it quickly became a mess, every app shoving its own ui into the notch and overlapping each other.
 
-So i thought, why not one app that owns the notch and lets the others plug into it through an api? on top of that i added a dropzone-style shelf, drag files in, go somewhere else, drop em out (mac still has no proper cut-and-paste for files, which is wild), plus drag-to-imgur uploads and quick airdrop (inspired by [dropzone](https://aptonic.com/)), and an extension store, because if raycast (one of my [fav apps on mac](/blog/uses#raycast)) taught me anything, it's that people build great stuff when you give em room to.
+So i thought, why not one app that owns the notch and lets the others plug into it through an api? on top of that i added a dropzone-style shelf, drag files in, go somewhere else, drop em out (mac still has no proper cut-and-paste for files, which is wild), plus drag-to-imgur uploads and quick airdrop (inspired by [dropzone](https://aptonic.com/)), and an extension store, because if raycast taught me anything (i've since replaced it w my own, [ral](/blog/why-i-built-my-own-raycast)), it's that people build great stuff when you give em room to.
 
 ### Ral
 
 A little voice assistant that listens, talks back and runs things on my machine for me. just the simple stuff i actually use, w a few extras i couldn't find anywhere else. Still a WIP, not too happy w local ai models.
+<br />
+
+> Update: Ral grew into a full raycast-style launcher, w ai assistant, dictation, meeting transcription and autocomplete running on local models. it's free & open source, wrote about it [here](/blog/why-i-built-my-own-raycast).
 
 ### Blink
 

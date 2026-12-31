@@ -26,6 +26,7 @@ function generateSiteMap() {
        <priority>0.8</priority>
      </url>
      ${allContents
+       .filter((post) => !post.draft)
        .map((post) => {
          const lastmod = new Date(post.date).toISOString().split("T")[0];
          return `

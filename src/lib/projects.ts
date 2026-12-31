@@ -110,7 +110,7 @@ export const PROJECTS_DATA: Project[] = [
     shortDescription:
       "One subscription, AI in every app. Exposes your Claude subscription as a local OpenAI-compatible endpoint.",
     description:
-      "A menu-bar-only macOS app that turns your Claude Code subscription into a local, OpenAI-compatible API. Point any app that supports a custom OpenAI endpoint at it, and that app now has AI, powered by the subscription you already pay for. Supports streaming and as many endpoints as you want, one per port. Also exposes a reverse-engineered speech-to-text endpoint over WebSocket.",
+      "A menu-bar-only macOS app that turns your Claude Code or Codex subscription into a local, OpenAI-compatible API. Point any app that supports a custom OpenAI endpoint at it, and that app now has AI, powered by the subscription you already pay for. Supports streaming and as many endpoints as you want, one per port. Also exposes a reverse-engineered speech-to-text endpoint over WebSocket.",
     techStack: [TECH_STACK.SWIFT, TECH_STACK.SWIFTUI],
     githubLink: "https://github.com/zeus-12/llm-proxy",
     imageSrc:
