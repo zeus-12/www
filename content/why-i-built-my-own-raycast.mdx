@@ -5,21 +5,21 @@ date: 2026-12-31
 draft: true
 ---
 
-> [Ral](https://github.com/zeus-12/ral) is a free and open-source (MIT) launcher for macOS in the spirit of raycast: clipboard history, snippets, a calculator, window management, ai chat, raycast store extensions, and on-device dictation, meeting transcription and autocomplete. [Install it w homebrew](#install) or [check the code](https://github.com/zeus-12/ral).
+> [Ral](https://github.com/zeus-12/ral) is a free & open-source (MIT) launcher for macOS in the spirit of raycast: clipboard history, snippets, calculator, window management, ai chat, raycast store extensions, plus on-device dictation, meeting transcription & autocomplete. [Install it w homebrew](#install) or [check the code](https://github.com/zeus-12/ral).
 
-I was a raycast alpha user. it felt like something new on the mac, and switching to it was insane.
+I was a raycast alpha user. it felt like something genuinely new on the mac, and switching over was insane.
 
-Funnily enough, i didn't like it at first. i was happy w alfred, and raycast's root search wouldn't search files (they've since fixed this), so finding a folder took multiple clicks. i'd uninstall it, hear good things about it on reddit, give it another shot, get annoyed, & delete it. that cycle repeated a few times before it finally stuck.
+Funnily enough, i didn't like it at first. i was happy w alfred, and raycast's root search wouldn't even search files back then (they've since fixed this), so finding a folder took way too many clicks. i'd uninstall it, hear good things about it on reddit, try it again, get annoyed, & delete it. went through that loop a few times before it finally stuck.
 
-What changed was the extensions. raycast is much more than a launcher, every small annoyance either already had an extension, or a clean way to build one myself.
+What changed was the extensions. raycast stopped feeling like just a launcher. pretty much every small annoyance either already had an extension, or a clean way to build one myself.
 
 You can tell a lot of care went into the details. in the clipboard manager, pressing <Kbd>cmd</Kbd> + <Kbd>k</Kbd> shows extra actions like "Send to AI Chat" or "Save as snippet". small thing, but incredibly thoughtful.
 
 Some things i used daily through raycast:
 
-- open projects directly in cursor
+- open projects straight in cursor
 - run bash scripts with keyboard shortcuts
-- AI text workflows with diff and instant insert with BYOK (was looking for a dedicated app for this, turns out raycast does it for free): update: they moved this behind the pro plan :/
+- AI text workflows with diff and instant insert with BYOK (was looking for a dedicated app for this, turns out raycast does it for free. update: they moved this behind the pro plan :/)
 - caffeinate instead of amphetamine
 - adding tasks / calendar scheduling
 - color picker
@@ -47,25 +47,21 @@ Some things i used daily through raycast:
   </span>
 </div>
 
-& most apps i already used had a raycast extension, often nicer to use that way. none of these are big features on their own, but together they save a lot of time. it took a while to grow on me, but once it clicked, it stuck, and it was easily the first app i installed on a new machine.
+& most apps i already used had a raycast extension, often nicer to use that way. none of these are big features on their own, they just add up and save a lot of time. took a while to grow on me, once it did it was easily the first app i installed on a new machine.
 
-Then came raycast v2. the new design is really good, but they dropped some of the features i relied on the most behind paywall, and that's when i realised i actually needed em.
+Then came raycast v2. great design, no complaints there. but a few of the features i relied on the most went behind a paywall, and that's when i realised i actually needed em.
 
 ## How ral started
 
-What i set out to build first wasn't a launcher. i wanted an agent i could talk to and have a meaningful conversation w, like siri but much better, one that can call all sorts of tools and answer back fast, running on my own claude code subscription. plus the stuff raycast had just moved behind pro, like selecting some text, getting it rewritten, seeing the diff and inserting it right away, on my own api keys.
+I wasn't even trying to build a launcher at first. i just wanted a better siri, like a voice agent i could actually talk to and have a meaningful conversation w, one that can call tools & answer fast, running on my own claude code subscription. plus the other stuff raycast had moved behind pro: selecting some text, getting it rewritten, seeing the diff & inserting it right away (with BYOK).
 
-I built it, it did its job. as i began exploring it, i realised theres a bunch of other cool things i get done with this workflow. [Clicky](https://heyclicky.com) was pretty popular around then too, and i wanted something like it, but on small local models. & small local models were so bad back then. they're getting better, still not there for big tasks.
+Built it, and it did its job. playing around w it made me realise there's a bunch of other cool stuff i could do w the same setup. [Clicky](https://heyclicky.com) was getting popular around then too, and i wanted something like it on small local models.
 
-For the bigger tasks, i didn't want to pay for api tokens, and most people i know already have a claude code or codex subscription. so i built [LLM Proxy](https://github.com/zeus-12/llm-proxy), which exposes those subscriptions as an openai-compatible endpoint, and ral (and any other app allowing openai compatible endpoints) supports that.
+And for bigger tasks, i didn't want to pay for api tokens when most people i know already have a claude code or codex subscription. so i built [LLM Proxy](https://github.com/zeus-12/llm-proxy), which exposes those subscriptions as an openai-compatible endpoint.
 
 That's roughly where ral was the [last time i wrote about it](/blog/the-agent-coding-rabbit-hole#ral): a little voice assistant, and i wasn't too happy w local ai models. & it's grown quite a bit since then :)
 
-I added a way to go back and forth w the agent, and it reads its responses out loud. and as i kept adding things, i realised i already had a speech-to-text model running, so proper dictation made sense. around then superwhisper released [S1-mini](https://huggingface.co/superwhisper/s1-mini), a small model that cleans up the text after you speak. i couldn't find a single app that was fully local, open source and did dictation w cleanup (FluidAudio released soon after, love their models), so i built that too. and then slowly slowly i started replacing raycast entirely, building one feature at a time.
-
-There's another reason too. now that building is this easy, i keep wanting small apps here and there, a tiny tool for one annoying thing. my favourite part of raycast was always how much value those small extensions add, but anything i make has to get through their store review, so i can't just ship whatever i want.
-
-w ral i get the same place for everything, except it's my store: my own extensions, more private apis (still in works), and nobody but me has to use it. easily the most exciting bit.
+I added a way to go back & forth w the agent where it reads replies out loud. then i realised i already had a speech-to-text model running anyway, so proper dictation made sense. around then superwhisper released [S1-mini](https://huggingface.co/superwhisper/s1-mini), a small model that cleans up the text after you speak. i couldn't find a single app that was fully local, open source & did dictation w cleanup (FluidAudio released soon after, love their models), so i built that too. after that i just kept slowly replacing raycast one feature at a time.
 
 <Image
   src="https://3t8svmawgx.ufs.sh/f/l1Rzm4sjmoAfHic4xrhBgktWeJpLXEnqU2dhcOP73fi1Cov6"
@@ -77,51 +73,75 @@ w ral i get the same place for everything, except it's my store: my own extensio
 
 ## What it does
 
-The launcher: `⌥ Space` opens a search field for apps, files, a calculator (units, currency, time zones, dates), clipboard history, snippets that expand in any app, window layouts and a window switcher. it also installs extensions straight from the [raycast store](https://github.com/raycast/extensions).
+Hit `⌘ Space` and you get a search bar for apps, files, a calculator (units, currency, time zones, dates), clipboard history, snippets that expand in any app, window layouts & a window switcher. you can install extensions from the [raycast store](https://github.com/raycast/extensions) too.
 
-Voice:
+On the voice side there's local dictation w a cleanup model, a dictate-and-rewrite feature (like saying "make it formal"), and a live mode where you talk back & forth w an agent that can use your apps.
 
-- dictation: a local speech-to-text model w a small cleanup model on top
-- dictate and rewrite: say "make it formal"
-- voice + ai: ask for something, get it typed or said back
-- live mode: talk back and forth w an agent that can use your apps (more below)
+And on the ai side there's chat, translate, and asking ai on whatever text or screen region you pick (gives you a diff & pastes it back), all with BYOK. there's also meeting recording w speaker labels, and ghost-text autocomplete in any app off a local model.
 
-AI: chat, ask ai on a selection or a screen region (it shows the changes as a diff and pastes them back), and translate. all of it is BYOK, so it works w any openai-compatible endpoint, incl [llm proxy](https://github.com/zeus-12/llm-proxy).
+I mostly just wanted all the stuff that needs an ml model in one place, and then ended up building the other everyday bits around it. if you used a separate app for each of those, each one would be running its own speech-to-text or similar models and eating up way more ram.
 
-Plus meeting recording w speaker labels, and ghost-text autocomplete in any app from a local model.
+## Extensions and window switching
 
-It was mostly adding features that needed an ml model, then other useful bits around them. otherwise, w a separate app for each of these, you'd have n speech-to-text and small llm models running separately, hogging the device.
+### Raycast extensions, on my own @raycast/api
 
-There's a shitton of evals for each workflow (some w blind A/B tests). best part: since idk how to build an ml model, every time someone drops a decent one, i'll run evals against the current models and add support if it's good.
+This was my favourite thing to build. ral grabs extensions straight from [raycast/extensions](https://github.com/raycast/extensions) without changing em and runs em on my own version of `@raycast/api`. `<List>` and `<Action>`s map to ral's own list and ⌘K menu, so lists, grids, forms, menu-bar commands, oauth & `AI.ask` (using whichever model you picked) just work.
 
-Under the hood it's electron, plus ~20 small swift helpers for the stuff electron can't reach (global shortcuts, reading selected text, audio, local models).
+Also scratches another itch i've had. building is easy enough now that i keep wanting a tiny tool for each problem i have. i've always loved how useful small raycast extensions are, only problem is anything i build there has to pass store review. but with my own extensions api & store (wip) i can add whatever i want, even the ones raycast would never ship.
 
-## Getting dictation under a second
+### ⌘ Tab, my way
 
-Dictation lives or dies on latency. any gap between you finishing and the text showing up, and it feels broken. on my m4 macbook it's now usually 0.3 to 0.5s from letting go to text in the field (150ms of that is ral listening a beat longer so your last word doesn't get clipped).
+Pulled the window switcher from [Tab](https://github.com/zeus-12/tab), an older app i wrote. macos's default switcher only shows apps, not windows, so this replaces it w one that lists every window even across spaces (uses private skylight calls). you can set different filters per shortcut for minimized windows, other spaces, etc. [my setup is here](/blog/uses#window-switching).
 
-Most of that came from two things:
+## Dictation
 
-- a better cleanup model. ral started on S1-mini, then whisperstream released [Stream-1 Mini](https://huggingface.co/whisperstream/stream-1-mini), which did better on my evals, so it's the default now. it also warms up while you're still talking, so a short sentence cleans up in ~60ms.
-- getting the text into the app. once cleanup was fast, pasting was the slowest part, mostly ral sitting out timeouts meant for other apps (one only existed for firefox). cutting those took it from ~500ms to ~80ms.
+Slow dictation is basically unusable. if you have to sit there waiting after you stop talking, you just stop using it. on my m4 macbook it's usually around 0.3 to 0.5s from letting go of the key to text showing up (150ms of that is just ral keeping the mic open a little longer so your last word doesn't get cut off).
 
-And if ral can't confirm the text actually landed, it says "Ready to drag" and holds the text so you can drag it in, instead of pretending it worked (copied this ux from [spokenly](https://spokenly.app/)).
+A lot of optimization went into getting it there, mostly warming up the cleanup model ([Stream-1 Mini](https://huggingface.co/whisperstream/stream-1-mini)) while you're still speaking so a short sentence cleans up in ~60ms, and stripping unnecessary waits out of the pasting logic (down to ~80ms).
 
-That said, these days i'm actually dictating w the speech-to-text that comes w my claude code subscription, which [llm proxy](https://github.com/zeus-12/llm-proxy) exposes as a websocket. the results are way better than any model i've tried, and it uses less memory since there's no local speech model running.
+Sometimes an app won't accept the paste or ral can't tell if the text actually went in. instead of pretending it worked, it switches to "Ready to drag" and keeps the text there so you can drag it in yourself (inspired by this flow in [spokenly](https://spokenly.app/)).
 
-## Dictation that reads your screen
+### Reading your screen for names
 
-Dictate a reply in slack and the names come out wrong, cause the speech model has never heard of your coworkers. so ral reads the window you're dictating into, and spells names, code identifiers & jargon the way they're written on screen. all on device, and done before you stop talking.
+When i dictate in slack, coworker names always get butchered because no speech model knows em. ral looks at the window you're dictating into and pulls out names, code identifiers & jargon so they get spelled like they appear on screen.
 
-Took a bunch of tries and evals to get right (names spelled right went from about 1 in 4 to 2 in 3).
+Took a bunch of evals & tinkering, and it gets names right about 2 out of 3 times now. password managers and secure fields get skipped, and nothing it reads gets logged.
 
-It skips password managers and secure fields, and never logs what it reads.
+Actually though, right now i mostly use the speech-to-text from my claude code subscription for day to day dictation, exposed over websocket through [llm proxy](https://github.com/zeus-12/llm-proxy). it still runs through the same screen-reading name cleanup and text cleanup on top, so i'm only swapping out the transcription step. quality is noticeably better than any local model i've tried, and i save ram by not having a local speech model sitting around.
 
-## Nothing runs when you're not using it
+## Meetings and autocomplete
 
-Dictation, cleanup and autocomplete are the heavy parts, and most of the day i'm not using any of em. so the models unload after a few idle minutes (cleanup goes from 552MB to 41MB, autocomplete from ~1.1GB to 84MB), and the small helpers only run while something needs them.
+### Meeting recording
 
-Press the shortcut and speech and cleanup are back in about a second, while you're still talking, so you don't really notice. and if you start talking before they're loaded, it still records, nothing gets lost.
+Ral records and transcribes both sides on device and labels speakers. mic capture runs through macos voice processing (same echo canceller facetime uses) so you don't get duplicate lines when using speakers, and you can also label a speaker once and ral will recognise em next time using a voiceprint (not saved audio).
+
+### Ghost-text autocomplete
+
+Autocomplete currently uses ibm's granite 4.0 1b. out of everything around 2GB or under that i tested on real chats and emails, it did the best at predicting the next word.
+
+Since small models will happily hallucinate random phone numbers or invoice totals, ral only shows suggestions when it's confident enough and stays quiet otherwise. gets the next word right about a third of the time atm, hoping to get that higher.
+
+## Live mode
+
+Finally got the voice agent i originally wanted working. you turn it on and talk back & forth. it can check your calendar, add reminders, play music, stuff like that, plus actually use your apps by reading windows, clicking, typing & opening menus (ral shows its own pointer so you can see where it's clicking). if an action changes something it asks before doing it, and saying "yeah, go ahead" works as confirmation.
+
+Longer tasks are still slower than i want and it misclicks once in a while. even then, watching it control your mac just from talking, even on v small local models, is wild.
+
+It runs through [LLM Proxy](https://github.com/zeus-12/llm-proxy), which wraps the `claude` cli. using it over voice made the delays really obvious so i checked what was slowing it down:
+
+- it was waiting for the cli process to exit completely before returning the reply, even after the answer was already done. fixing that cut ~1s off every reply (pretty dumb in hindsight)
+- now it keeps a `claude` process warm w the system prompt already loaded so requests skip startup
+- thinking was staying on for every request. turning it off actually disables it now
+
+After those fixes, haiku went from 6 to 9s to first token, down to under a second.
+
+## Under the hood
+
+It's electron w ~20 small swift helpers for things electron can't touch directly (global shortcuts, selected text, audio, local models).
+
+Ram usage is ~2.1GB when all models are loaded, and ~500MB when they're all unloaded. definitely not lightweight, tho still cheaper than running separate apps that each bundle their own models. to make it even better a rewrite in GPUI is in works.
+
+Most of the day i'm not using dictation, cleanup or autocomplete, so the models unload after a few idle minutes (cleanup goes from 552MB to 41MB, autocomplete from ~1.1GB to 84MB), and the small helpers only run while something needs em. press the shortcut and speech & cleanup are back in about a second, while you're still talking. if you start talking before they're loaded, it still records, nothing gets lost.
 
 <span className="text-sm text-muted-foreground">
   {
@@ -129,49 +149,11 @@ Press the shortcut and speech and cleanup are back in about a second, while you'
   }
 </span>
 
-## Raycast extensions, on my own @raycast/api
+### Evals and testing
 
-This one was honestly the most fun to build. ral installs extensions straight from the [raycast/extensions](https://github.com/raycast/extensions) repo, unmodified, and runs them on its own implementation of `@raycast/api`. an extension's `<List>` and `<Action>`s just become ral's own list and ⌘K menu, and lists, grids, forms, menu-bar commands, oauth and `AI.ask` (routed to your model) all work.
+There's a shitton of evals for each workflow (some w blind A/B tests). since idk how to build an ml model, every time someone drops a decent one, i run evals against the current models and add support if it's good.
 
-Since it's my own `@raycast/api`, nothing stops me from adding apis raycast would never ship. next up is my own little store, my extensions running on the same runtime, where i'd need no review queue :)
-
-## Ghost-text autocomplete
-
-Autocomplete runs ibm's granite 4.0 1b, which guessed the next word better than every other model around 2GB or under that i tried, on real chats and emails.
-
-Small models love confidently making stuff up (phone numbers, invoice totals), so it only shows words it's actually sure of, and shows nothing rather than a guess. it gets the next word right about a third of the time, im still working on pushing that up.
-
-## Meetings that don't hear the other side twice
-
-Meeting recording transcribes both sides on device and labels who said what. on my macbook speakers it was a mess tho: the mic picked up the other side too, so every line from them showed up twice, once under my name. the fix was recording the mic through macos voice processing (the same echo canceller facetime uses), and now there's not a single duplicate.
-
-You can also name a speaker once and ral recognises them in later meetings (it keeps a voiceprint, not the audio). the default "same person" threshold would've named samantha as karen (two of the macos voices), so i measured my own.
-
-## ⌘ Tab, my way
-
-The window switcher came from [Tab](https://github.com/zeus-12/tab), my older app. it replaces macos's app switcher w one that shows every window, across spaces too (using private skylight calls).
-
-Each shortcut can have its own filters (minimized windows, other spaces and so on). [here's my setup](/blog/uses#window-switching).
-
-## Testing it w/o me
-
-I build w claude code, so the agent needs a way to prove a change works w/o me clicking around. [control-ral](https://github.com/zeus-12/ral/tree/main/skills/control-ral) does that: one harness drives a hidden copy of ral and checks the real ui, the other drives the actual installed app w real keystrokes and a real mic, for stuff like global shortcuts and dictation. plus evals for every model workflow.
-
-## Live mode
-
-The agent i set out to build is finally here. start it and you just talk, back and forth. it can check your calendar, add reminders, play music and so on, and it can use your apps: it reads windows, clicks, types and picks from menus, w ral's own pointer showing where it's acting. anything that changes something asks first, and "yeah, go ahead" out loud counts as a yes.
-
-It's still slower than i'd like on longer tasks, and it sometimes clicks the wrong thing. but watching it work through your apps from just your voice, even on v small local models, is pretty insane.
-
-## Making llm proxy fast
-
-Live runs on [LLM Proxy](https://github.com/zeus-12/llm-proxy), which drives the `claude` cli under the hood. live made every second there super obvious, so i went digging:
-
-- the proxy waited for the cli to fully exit before replying, even though the answer was already there. ~1s off every reply now (sooo dumb in hindsight).
-- it keeps a `claude` process warm w the system prompt already loaded, so the next request skips startup.
-- thinking was on for every request. now turning it off actually turns it off.
-
-w both, haiku went from 6 to 9s to the first token down to under a second.
+I build w claude code, so the agent needs a way to prove a change works w/o me clicking around. that's what [control-ral](https://github.com/zeus-12/ral/tree/main/skills/control-ral) does: one harness drives a hidden copy of ral and checks the real ui, and the other drives the actual installed app w real keystrokes and a real mic, for stuff like global shortcuts & dictation.
 
 ## Install
 
@@ -184,12 +166,10 @@ Code's on [GitHub](https://github.com/zeus-12/ral). if something breaks, open an
 
 ## A few things before you go
 
-A lot of the ui and feature ideas are straight up copied from apps i love, mostly raycast and [spokenly](https://spokenly.app/). none of the implementations are tho (they're closed source, so i literally have no way of knowing how they did it).
+A lot of the ui and feature ideas are inspired by apps i love, mostly raycast and [spokenly](https://spokenly.app/). none of the implementations are copied tho (they're closed source, so i literally have no way of knowing how they did it).
 
 100% of the code is ai generated. i don't know swift. i do know electron, so i give every change a quick look before i push, and the rest is on a bunch of ai code reviews, unit tests, integration tests, an ai verification loop, and me testing it myself. there's no telemetry or data collection of any kind (partly cause i cant afford it /s).
 
-It's electron w a few swift helpers, so it's not light: ~2.1GB of ram w every model loaded, ~500MB w all of em unloaded. but you'd otherwise need a separate app for each of these, each shipping its own models, and together they'd eat a lot more.
-
-This is a simple project i built for fun, for myself. it lets me sit in the front seat and push it towards whatever i find useful (and obv the common wins too). if you've got ideas, bugs or thoughts, feel free to open an issue or a pr.
+This is a simple project i built for fun, for myself. it lets me sit in the front seat, prioritize the features i actually care about (and obv the common wins too), and lower the risk of supply chain attacks since i control what goes into it. if you've got ideas, bugs or thoughts, feel free to open an issue or a pr.
 
 All of it was built using another app of mine, [Plan](https://github.com/zeus-12/plan). do check it out if you get a chance. thanks! :)
